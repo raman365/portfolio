@@ -42,22 +42,6 @@ const PROJECTS = [
     tags: ["WordPress"],
   },
   {
-    src: localImg("harrow-enterprises"),
-    label: "Harrow School Enterprises",
-    href: "https://harrowschoolenterprises.com/",
-    description:
-      "Commercial arm of Harrow School: venue hire, fitness, tours and weddings, with WooCommerce checkout.",
-    tags: ["WordPress", "E-commerce"],
-  },
-  {
-    src: localImg("reformed-body"),
-    label: "Reformed Body",
-    href: "https://reformedbody.co.uk/",
-    description:
-      "Site for a London Pilates studio, hand-coded and integrated with Mindbody for schedules and bookings.",
-    tags: ["JavaScript", "API Integration"],
-  },
-  {
     src: localImg("kaleb-cooper"),
     label: "Kaleb Cooper Clothing",
     href: "https://kalebcooperclothing.com/",
@@ -66,12 +50,43 @@ const PROJECTS = [
     tags: ["Shopify", "E-commerce"],
   },
   {
+    src: localImg("harrow-enterprises"),
+    label: "Harrow School Enterprises",
+    href: "https://harrowschoolenterprises.com/",
+    description:
+      "Commercial arm of Harrow School: venue hire, fitness, tours and weddings, with WooCommerce checkout.",
+    tags: ["WordPress", "E-commerce"],
+  },
+  {
+    src: localImg("biotell"),
+    label: "Biotell",
+    href: "https://biotell.com",
+    description:
+      "Shopify store for a UK health and beauty brand selling liquid vitamins and supplements.",
+    tags: ["Shopify", "E-commerce"],
+  },
+  {
+    src: `${cloudFrontURL}en-route.png`,
+    label: "En-Route",
+    href: "https://en-route.com",
+    description: "Corporate marketing website with a custom CMS theme.",
+    tags: ["WordPress"],
+  },
+  {
     src: localImg("opal-print"),
     label: "Opal Print & Production",
     href: "http://opalprintandproduction.com/",
     description:
       "Marketing site for a print and production partner covering services, gallery and contact.",
     tags: ["React"],
+  },
+  {
+    src: localImg("reformed-body"),
+    label: "Reformed Body",
+    href: "https://reformedbody.co.uk/",
+    description:
+      "Site for a London Pilates studio, hand-coded and integrated with Mindbody for schedules and bookings.",
+    tags: ["JavaScript", "API Integration"],
   },
   {
     src: localImg("studio-on-tap"),
@@ -104,13 +119,6 @@ const PROJECTS = [
     tags: ["React"],
   },
   {
-    src: `${cloudFrontURL}en-route.png`,
-    label: "En-Route",
-    href: "https://en-route.com",
-    description: "Corporate marketing website with a custom CMS theme.",
-    tags: ["WordPress"],
-  },
-  {
     src: `${cloudFrontURL}pdg.png`,
     label: "AI Product Description Generator",
     href: "https://product-description-generator-gamma.vercel.app",
@@ -122,13 +130,6 @@ const PROJECTS = [
     label: "Shoot The Moon",
     href: "https://www.shootthemoon.co.uk",
     description: "Brand website with bespoke design and CMS integration.",
-    tags: ["WordPress"],
-  },
-  {
-    src: `${cloudFrontURL}biotell.png`,
-    label: "Biotell",
-    href: "https://biotell.com",
-    description: "Corporate website for a life-sciences company.",
     tags: ["WordPress"],
   },
   {
