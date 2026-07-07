@@ -24,31 +24,40 @@ const Hero = () => {
   return (
     <section id="home" className="relative bg-bg">
       <div className="relative overflow-hidden min-h-screen flex items-center pt-24 pb-16 md:py-0 px-[5%] md:px-[10%]">
-        {/* Aurora backdrop: pre-softened radial gradients drifting on
-            transform only — no blur filters, cheap on mobile GPUs. The
-            global reduced-motion rule freezes them into a static glow. */}
+        {/* Diagonal light beams (aurora shafts) in theme colours. Soft
+            edges come from the gradients themselves, and motion is
+            transform/opacity only, so it stays cheap on mobile GPUs.
+            The global reduced-motion rule freezes them in place. */}
         <div aria-hidden="true" className="absolute inset-0">
+          {/* ambient warm base glow */}
           <div
-            className="absolute -inset-[20%] animate-aurora-a will-change-transform"
+            className="absolute -inset-[20%]"
             style={{
               background:
-                "radial-gradient(ellipse 62% 46% at 25% 28%, rgba(245,165,36,0.28), transparent 72%)",
+                "radial-gradient(ellipse 60% 45% at 30% 25%, rgba(245,165,36,0.10), transparent 70%)",
             }}
           />
-          <div
-            className="absolute -inset-[20%] animate-aurora-b will-change-transform"
-            style={{
-              background:
-                "radial-gradient(ellipse 56% 42% at 78% 38%, rgba(234,88,12,0.22), transparent 72%)",
-            }}
-          />
-          <div
-            className="absolute -inset-[20%] animate-aurora-c will-change-transform"
-            style={{
-              background:
-                "radial-gradient(ellipse 50% 38% at 52% 80%, rgba(45,212,191,0.14), transparent 72%)",
-            }}
-          />
+          {/* rotated beam group, oversized so edges never show */}
+          <div className="absolute -inset-[30%] -rotate-[14deg]">
+            {[
+              { left: "4%", width: "14rem", color: "rgba(245,165,36,0.16)", anim: "animate-beam-slow", delay: "0s" },
+              { left: "22%", width: "9rem", color: "rgba(244,241,234,0.09)", anim: "animate-beam-mid", delay: "-6s" },
+              { left: "38%", width: "18rem", color: "rgba(234,88,12,0.14)", anim: "animate-beam-fast", delay: "-3s" },
+              { left: "60%", width: "11rem", color: "rgba(245,165,36,0.13)", anim: "animate-beam-mid", delay: "-12s" },
+              { left: "78%", width: "16rem", color: "rgba(244,241,234,0.08)", anim: "animate-beam-slow", delay: "-18s" },
+            ].map((beam) => (
+              <div
+                key={beam.left}
+                className={`absolute top-0 h-full ${beam.anim} will-change-transform`}
+                style={{
+                  left: beam.left,
+                  width: beam.width,
+                  animationDelay: beam.delay,
+                  background: `linear-gradient(90deg, transparent, ${beam.color} 50%, transparent)`,
+                }}
+              />
+            ))}
+          </div>
           <div
             className="absolute inset-0 opacity-[0.13]"
             style={{
