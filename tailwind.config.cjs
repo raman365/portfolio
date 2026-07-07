@@ -43,8 +43,8 @@ module.exports = {
         // Light beams drift sideways on transform/opacity only (no
         // filter animation), so they stay cheap on mobile GPUs.
         beam: {
-          "0%, 100%": { transform: "translateX(-2rem)", opacity: "0.6" },
-          "50%": { transform: "translateX(2rem)", opacity: "1" },
+          "0%, 100%": { transform: "translateX(-3rem)", opacity: "0.55" },
+          "50%": { transform: "translateX(3rem)", opacity: "1" },
         },
       },
       animation: {
@@ -52,9 +52,9 @@ module.exports = {
         float: "float 6s ease-in-out infinite",
         "glow-pulse": "glow-pulse 4s ease-in-out infinite",
         marquee: "marquee 45s linear infinite",
-        "beam-slow": "beam 34s ease-in-out infinite",
-        "beam-mid": "beam 24s ease-in-out infinite",
-        "beam-fast": "beam 17s ease-in-out infinite",
+        "beam-slow": "beam 20s ease-in-out infinite",
+        "beam-mid": "beam 14s ease-in-out infinite",
+        "beam-fast": "beam 10s ease-in-out infinite",
       },
     },
   },
