@@ -32,21 +32,21 @@ const Hero = () => {
             className="absolute -inset-[20%] animate-aurora-a will-change-transform"
             style={{
               background:
-                "radial-gradient(ellipse 55% 38% at 28% 30%, rgba(245,165,36,0.14), transparent 70%)",
+                "radial-gradient(ellipse 62% 46% at 25% 28%, rgba(245,165,36,0.28), transparent 72%)",
             }}
           />
           <div
             className="absolute -inset-[20%] animate-aurora-b will-change-transform"
             style={{
               background:
-                "radial-gradient(ellipse 48% 34% at 74% 36%, rgba(234,88,12,0.11), transparent 70%)",
+                "radial-gradient(ellipse 56% 42% at 78% 38%, rgba(234,88,12,0.22), transparent 72%)",
             }}
           />
           <div
-            className="absolute -inset-[20%] animate-aurora-c will-change-transform hidden md:block"
+            className="absolute -inset-[20%] animate-aurora-c will-change-transform"
             style={{
               background:
-                "radial-gradient(ellipse 42% 30% at 55% 74%, rgba(45,212,191,0.06), transparent 70%)",
+                "radial-gradient(ellipse 50% 38% at 52% 80%, rgba(45,212,191,0.14), transparent 72%)",
             }}
           />
           <div
