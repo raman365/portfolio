@@ -24,10 +24,31 @@ const Hero = () => {
   return (
     <section id="home" className="relative bg-bg">
       <div className="relative overflow-hidden min-h-screen flex items-center pt-24 pb-16 md:py-0 px-[5%] md:px-[10%]">
-        {/* Static warm glow + dot grid backdrop (cheap on mobile GPUs) */}
+        {/* Aurora backdrop: pre-softened radial gradients drifting on
+            transform only — no blur filters, cheap on mobile GPUs. The
+            global reduced-motion rule freezes them into a static glow. */}
         <div aria-hidden="true" className="absolute inset-0">
-          <div className="absolute -top-40 -right-32 w-[30rem] h-[30rem] rounded-full bg-accent/10 blur-[90px]" />
-          <div className="absolute bottom-0 -left-32 w-[26rem] h-[26rem] rounded-full bg-orange-600/10 blur-[90px] hidden md:block" />
+          <div
+            className="absolute -inset-[20%] animate-aurora-a will-change-transform"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 38% at 28% 30%, rgba(245,165,36,0.14), transparent 70%)",
+            }}
+          />
+          <div
+            className="absolute -inset-[20%] animate-aurora-b will-change-transform"
+            style={{
+              background:
+                "radial-gradient(ellipse 48% 34% at 74% 36%, rgba(234,88,12,0.11), transparent 70%)",
+            }}
+          />
+          <div
+            className="absolute -inset-[20%] animate-aurora-c will-change-transform hidden md:block"
+            style={{
+              background:
+                "radial-gradient(ellipse 42% 30% at 55% 74%, rgba(45,212,191,0.06), transparent 70%)",
+            }}
+          />
           <div
             className="absolute inset-0 opacity-[0.13]"
             style={{

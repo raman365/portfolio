@@ -40,12 +40,39 @@ module.exports = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        // Aurora layers drift on transform only (no filter animation),
+        // so they stay cheap on mobile GPUs.
+        "aurora-a": {
+          "0%, 100%": {
+            transform: "translate3d(-6%, -4%, 0) rotate(-8deg) scale(1)",
+          },
+          "50%": {
+            transform: "translate3d(5%, 6%, 0) rotate(6deg) scale(1.12)",
+          },
+        },
+        "aurora-b": {
+          "0%, 100%": {
+            transform: "translate3d(6%, 2%, 0) rotate(10deg) scale(1.05)",
+          },
+          "50%": {
+            transform: "translate3d(-5%, -6%, 0) rotate(-6deg) scale(1)",
+          },
+        },
+        "aurora-c": {
+          "0%, 100%": { transform: "translate3d(0, 5%, 0) scale(1)" },
+          "50%": {
+            transform: "translate3d(3%, -4%, 0) rotate(12deg) scale(1.18)",
+          },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.6s ease-out both",
         float: "float 6s ease-in-out infinite",
         "glow-pulse": "glow-pulse 4s ease-in-out infinite",
         marquee: "marquee 45s linear infinite",
+        "aurora-a": "aurora-a 26s ease-in-out infinite",
+        "aurora-b": "aurora-b 32s ease-in-out infinite",
+        "aurora-c": "aurora-c 40s ease-in-out infinite",
       },
     },
   },
