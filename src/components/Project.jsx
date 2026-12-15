@@ -2,165 +2,8 @@ import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowUpRight, FiLock, FiChevronDown } from "react-icons/fi";
 import Section, { SectionHeading, revealVariants } from "./Section";
-
-const cloudFrontURL = "https://dxvutl5ln4i40.cloudfront.net/";
-const localImg = (slug) => `${import.meta.env.BASE_URL}projects/${slug}.webp`;
-
-// Most impressive first. Cards without an href render as non-link cards
-// (internal/private builds).
-const PROJECTS = [
-  {
-    src: localImg("orange-door"),
-    label: "The Orange Door",
-    href: "https://theorangedoor.com/",
-    description:
-      "Booking site for luxury Little Venice studio apartments, with live availability pulled from the Guesty API.",
-    tags: ["React", "API Integration"],
-  },
-  {
-    src: localImg("orange-door-automation"),
-    label: "Automated Guest Access",
-    href: null,
-    description:
-      "Azure Functions service for The Orange Door linking Guesty reservations to UniFi door access, issuing time-limited entry codes into an SQL database automatically.",
-    tags: ["Azure", "API Integration"],
-  },
-  {
-    src: localImg("young-owners"),
-    label: "Young Owners",
-    href: "https://www.youngowners.com/",
-    description:
-      "Members portal for a Barbados property club, built in WordPress and PHP with Fygaro payments and automatic Zoho invoicing.",
-    tags: ["WordPress", "API Integration"],
-  },
-  {
-    src: localImg("harrow-short-courses"),
-    label: "Harrow School Short Courses",
-    href: "https://www.harrowschoolshortcourses.co.uk/",
-    description:
-      "Summer school site for Harrow School, handling course information, bookings and enquiries for international students.",
-    tags: ["WordPress"],
-  },
-  {
-    src: localImg("kaleb-cooper"),
-    label: "Kaleb Cooper Clothing",
-    href: "https://kalebcooperclothing.com/",
-    description:
-      "Shopify store for Kaleb Cooper's clothing brand, set up for product drops and high-traffic launches.",
-    tags: ["Shopify", "E-commerce"],
-  },
-  {
-    src: localImg("harrow-enterprises"),
-    label: "Harrow School Enterprises",
-    href: "https://harrowschoolenterprises.com/",
-    description:
-      "Commercial arm of Harrow School: venue hire, fitness, tours and weddings, with WooCommerce checkout.",
-    tags: ["WordPress", "E-commerce"],
-  },
-  {
-    src: localImg("biotell"),
-    label: "Biotell",
-    href: "https://biotell.com",
-    description:
-      "Shopify store for a UK health and beauty brand selling liquid vitamins and supplements.",
-    tags: ["Shopify", "E-commerce"],
-  },
-  {
-    src: `${cloudFrontURL}en-route.png`,
-    label: "En-Route",
-    href: "https://en-route.com",
-    description: "Corporate marketing website with a custom CMS theme.",
-    tags: ["WordPress"],
-  },
-  {
-    src: localImg("opal-print"),
-    label: "Opal Print & Production",
-    href: "http://opalprintandproduction.com/",
-    description:
-      "Marketing site for a print and production partner covering services, gallery and contact.",
-    tags: ["React"],
-  },
-  {
-    src: localImg("reformed-body"),
-    label: "Reformed Body",
-    href: "https://reformedbody.co.uk/",
-    description:
-      "Site for a London Pilates studio, hand-coded and integrated with Mindbody for schedules and bookings.",
-    tags: ["JavaScript", "API Integration"],
-  },
-  {
-    src: localImg("studio-on-tap"),
-    label: "Studio On Tap",
-    href: "https://studioontap.com/",
-    description:
-      "Site for an on-demand design partner, presenting the studio's model, pricing and client login.",
-    tags: ["WordPress"],
-  },
-  {
-    src: localImg("cairo-mobility"),
-    label: "Cairo Mobility District",
-    href: "https://cairomobilitydistrict.com/",
-    description:
-      "Investment showcase for Egypt's first integrated automotive district.",
-    tags: ["WordPress"],
-  },
-  {
-    src: `${cloudFrontURL}skipspace-app.png`,
-    label: "Skipspace App",
-    href: "https://www.skipspace.co.uk/the-app",
-    description: "Cross-platform mobile companion app for the Skipspace service.",
-    tags: ["React Native"],
-  },
-  {
-    src: `${cloudFrontURL}skipspace.png`,
-    label: "Skipspace",
-    href: "https://skipspace-v2.netlify.app",
-    description: "Booking platform front-end for the Skipspace service.",
-    tags: ["React"],
-  },
-  {
-    src: `${cloudFrontURL}pdg.png`,
-    label: "AI Product Description Generator",
-    href: "https://product-description-generator-gamma.vercel.app",
-    description: "AI tool that writes e-commerce product copy from a few keywords.",
-    tags: ["Next.js", "AI"],
-  },
-  {
-    src: `${cloudFrontURL}shootthemoon.png`,
-    label: "Shoot The Moon",
-    href: "https://www.shootthemoon.co.uk",
-    description: "Brand website with bespoke design and CMS integration.",
-    tags: ["WordPress"],
-  },
-  {
-    src: `${cloudFrontURL}bcg.png`,
-    label: "Digital Card Generator",
-    href: "https://raman365.github.io/digital-business-card",
-    description: "Build and share a personalised digital business card in seconds.",
-    tags: ["React"],
-  },
-  {
-    src: `${cloudFrontURL}dashboard.png`,
-    label: "Dashboard Template",
-    href: "https://raman365.github.io/mydashboard",
-    description: "Responsive admin dashboard UI with reusable, themeable components.",
-    tags: ["React"],
-  },
-  {
-    src: `${cloudFrontURL}gallery.png`,
-    label: "Custom Gallery Feature",
-    href: "https://raman365.github.io/gallery",
-    description: "Filterable image gallery with smooth lightbox interactions.",
-    tags: ["JavaScript"],
-  },
-  {
-    src: `${cloudFrontURL}pokemon-api.png`,
-    label: "Pokémon API Fetch",
-    href: "https://pokeapi-build-test.netlify.app",
-    description: "Pokédex that fetches and renders live data from the PokéAPI.",
-    tags: ["React", "API Integration"],
-  },
-];
+import CaseStudy from "./CaseStudy";
+import { PROJECTS, CLIENT_SITES } from "../data/projects";
 
 const INITIAL_COUNT = 9;
 
@@ -193,14 +36,52 @@ function CardBody({ project }) {
               {tag}
             </span>
           ))}
-          {!project.href && (
+          {project.status && (
             <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-accent/10 text-accent border border-accent/20">
-              Internal system
+              {project.status}
             </span>
           )}
         </div>
       </div>
     </>
+  );
+}
+
+// Compact list of sites I support or maintain.
+function ClientSites() {
+  return (
+    <motion.div className="mt-16 md:mt-20" variants={revealVariants}>
+      <h3 className="font-display font-semibold text-xl md:text-2xl text-cream text-center">
+        Client websites
+      </h3>
+      <p className="text-muted text-sm text-center mt-2">
+        Sites I support and maintain.
+      </p>
+      <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 max-w-5xl mx-auto">
+        {CLIENT_SITES.map((site) => (
+          <li key={site.label}>
+            <a
+              href={site.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${site.label} (opens in a new tab)`}
+              className="group glass rounded-xl p-5 h-full flex flex-col hover:border-accent/40 hover:shadow-glow-sm transition-all"
+            >
+              <span className="flex items-start justify-between gap-3">
+                <span className="font-display font-semibold text-cream group-hover:text-accent transition-colors">
+                  {site.label}
+                </span>
+                <FiArrowUpRight className="shrink-0 mt-1 text-accent" />
+              </span>
+              <span className="text-sm text-muted mt-2 flex-1">{site.note}</span>
+              <span className="text-xs text-accent/80 mt-3 truncate">
+                {site.domain}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </motion.div>
   );
 }
 
@@ -316,6 +197,13 @@ const Project = () => {
           </button>
         </motion.div>
       )}
+
+      {/* Longer write-ups for projects that have one */}
+      {PROJECTS.filter((p) => p.caseStudy).map((project) => (
+        <CaseStudy key={project.label} project={project} />
+      ))}
+
+      <ClientSites />
     </Section>
   );
 };

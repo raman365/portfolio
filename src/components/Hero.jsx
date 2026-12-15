@@ -1,10 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
-import { FiArrowRight } from "react-icons/fi";
-import Typewriter from "./Typewriter";
+import { FiArrowRight, FiDownload, FiMail } from "react-icons/fi";
 import Marquee from "./Marquee";
-import { CONTACT } from "../data/site";
+import { CONTACT, CV } from "../data/site";
 
 // Optimized local copies: WebP keeps the transparent cut-out, JPEG
 // (flattened on the surface colour) is the fallback.
@@ -85,7 +84,7 @@ const Hero = () => {
               className="inline-flex items-center gap-2 text-sm font-medium text-accent mb-6 px-4 py-1.5 rounded-full glass"
             >
               <span className="w-2 h-2 rounded-full bg-accent animate-glow-pulse" />
-              Open to new projects
+              Open to new roles and projects
             </motion.p>
 
             <motion.h1
@@ -99,35 +98,29 @@ const Hero = () => {
               variants={item}
               className="font-display text-2xl md:text-4xl font-medium mt-5 leading-tight text-cream"
             >
-              I build{" "}
+              Senior{" "}
               <span className="font-serif italic font-normal text-accent">
-                fast, polished
+                Full Stack
               </span>{" "}
-              things for the web.
+              Developer
             </motion.p>
 
-            <motion.h2
+            <motion.p
               variants={item}
-              className="text-lg md:text-xl font-medium mt-4 text-muted"
+              className="text-lg md:text-xl font-medium mt-4 text-cream/80 max-w-xl mx-auto md:mx-0"
             >
-              <span className="text-cream/80">
-                <Typewriter
-                  phrases={[
-                    "Web Developer",
-                    "React & React Native Developer",
-                    "Websites, Web Apps & Mobile Apps",
-                  ]}
-                />
-              </span>
-            </motion.h2>
+              React, Next.js, React Native/Expo and cloud (AWS, GCP, Azure).
+              Based in London, open to remote.
+            </motion.p>
 
             <motion.p
               variants={item}
               className="text-base text-muted mt-6 max-w-xl mx-auto md:mx-0 leading-relaxed"
             >
-              I&apos;ve spent the last seven years building websites and apps
-              people enjoy using, from e-commerce stores to cross-platform
-              mobile apps. Based in the UK, working with clients worldwide.
+              I&apos;ve spent 7+ years building and shipping websites, web apps
+              and cross-platform mobile apps. I&apos;m strongest on the front
+              end and comfortable owning the rest of the stack: Node APIs, SQL
+              and NoSQL databases and cloud deployment.
             </motion.p>
 
             <motion.div
@@ -141,13 +134,31 @@ const Hero = () => {
                 See my work
                 <FiArrowRight className="transition-transform group-hover:translate-x-1" />
               </a>
-              <a
-                href="#contact"
-                className="px-6 py-3 glass text-cream font-semibold rounded-full hover:text-accent transition-colors"
-              >
-                Get in touch
-              </a>
+              {CV.available ? (
+                <a
+                  href={CV.href}
+                  download={CV.fileName}
+                  className="inline-flex items-center gap-2 px-6 py-3 glass text-cream font-semibold rounded-full hover:text-accent transition-colors"
+                >
+                  <FiDownload />
+                  Download CV
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  className="px-6 py-3 glass text-cream font-semibold rounded-full hover:text-accent transition-colors"
+                >
+                  Get in touch
+                </a>
+              )}
               <div className="flex items-center gap-3 sm:ml-1">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  aria-label={`Email Raman Oraha at ${CONTACT.email}`}
+                  className="w-10 h-10 flex items-center justify-center rounded-full glass hover:text-accent transition-colors"
+                >
+                  <FiMail size={17} />
+                </a>
                 <a
                   href={CONTACT.linkedin}
                   target="_blank"
