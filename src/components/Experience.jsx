@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Section, { SectionHeading, revealVariants } from "./Section";
 import { EXPERIENCE, EDUCATION } from "../data/experience";
 
-function Entry({ title, subtitle, start, end, current }) {
+function Entry({ title, subtitle, start, end, current, highlights }) {
   return (
     <li className="relative pl-8">
       {/* timeline dot */}
@@ -20,6 +20,19 @@ function Entry({ title, subtitle, start, end, current }) {
         </p>
       </div>
       {subtitle && <p className="text-muted mt-1">{subtitle}</p>}
+      {highlights?.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {highlights.map((point) => (
+            <li key={point} className="flex gap-3 text-sm text-muted leading-relaxed">
+              <span
+                aria-hidden="true"
+                className="mt-2 w-1 h-1 shrink-0 rounded-full bg-accent/70"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
@@ -50,6 +63,7 @@ const Experience = () => {
               start={job.start}
               end={job.end}
               current={job.end === "Present"}
+              highlights={job.highlights}
             />
           ))}
         </motion.ol>
