@@ -2,17 +2,19 @@ import React from "react";
 
 const ITEMS = [
   "React",
-  "React Native",
   "Next.js",
+  "React Native & Expo",
   "TypeScript",
+  "Tailwind CSS",
   "Node.js",
+  "PostgreSQL",
+  "AWS",
+  "GCP",
+  "Azure",
+  "Docker",
   "WordPress",
   "Shopify",
-  "Tailwind CSS",
-  "AWS",
-  "Firebase",
-  "PostgreSQL",
-  "Docker",
+  "Claude Code",
 ];
 
 /**

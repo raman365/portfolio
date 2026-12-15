@@ -6,7 +6,7 @@ import Section, { SectionHeading, revealVariants } from "./Section";
 import { CONTACT } from "../data/site";
 
 const Contact = () => {
-  // Direct-contact links (no backend needed — static-host friendly).
+  // Direct-contact links (no backend needed, so it works on a static host).
   const links = [
     {
       icon: <FiMail />,
@@ -37,19 +37,19 @@ const Contact = () => {
   ];
 
   return (
-    <Section id="contact" className="bg-bg" labelledBy="contact-heading">
+    <Section id="contact" className="bg-surface" labelledBy="contact-heading">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div variants={revealVariants}>
           <SectionHeading
             id="contact-heading"
-            kicker="04 / Contact"
+            kicker="05 / Contact"
             accent="together"
           >
             Let&apos;s build
           </SectionHeading>
           <p className="text-muted mt-4">
-            Got a project in mind, or just want to say hello? My inbox is
-            always open.
+            Hiring for a permanent or contract role, or need a freelance
+            developer? I&apos;d like to hear about it.
           </p>
         </motion.div>
 
