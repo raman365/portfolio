@@ -119,7 +119,8 @@ const Hero = () => {
             >
               I&apos;ve spent 7+ years building and shipping websites, web apps
               and cross-platform mobile apps. I&apos;m strongest on the front
-              end and comfortable owning the rest of the stack.
+              end and comfortable owning the rest of the stack: Node APIs, SQL
+              and NoSQL databases and cloud deployment.
             </motion.p>
 
             <motion.div

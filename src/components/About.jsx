@@ -46,6 +46,10 @@ const About = () => {
           e-commerce brands, and I&apos;m currently on a full stack contract
           at Code Aquarius.
         </motion.p>
+        <motion.p className="text-muted mt-4" variants={revealVariants}>
+          Outside work: Newcastle United fan, regular at the gym, and a keen
+          baker.
+        </motion.p>
         <motion.p
           className="font-serif italic text-accent text-xl mt-6"
           variants={revealVariants}

@@ -7,6 +7,8 @@ import {
   SiTypescript,
   SiJavascript,
   SiTailwindcss,
+  SiHtml5,
+  SiCss,
   SiPostgresql,
   SiMysql,
   SiFirebase,
@@ -38,10 +40,12 @@ export const SKILLS = [
     items: [
       { label: "React", icon: <FaReact /> },
       { label: "Next.js", icon: <SiNextdotjs /> },
-      { label: "React Native & Expo", icon: <SiExpo /> },
+      { label: "React Native & Expo (iOS/Android)", icon: <SiExpo /> },
       { label: "TypeScript", icon: <SiTypescript /> },
       { label: "JavaScript", icon: <SiJavascript /> },
       { label: "Tailwind CSS", icon: <SiTailwindcss /> },
+      { label: "HTML", icon: <SiHtml5 /> },
+      { label: "CSS", icon: <SiCss /> },
     ],
   },
   {
@@ -62,18 +66,24 @@ export const SKILLS = [
       { label: "GCP", icon: <SiGooglecloud /> },
       { label: "Azure", icon: <Devi icon="devicon-azure-plain" /> },
       { label: "Docker", icon: <FaDocker /> },
-      { label: "GitHub Actions", icon: <SiGithubactions /> },
+      { label: "GitHub Actions CI/CD", icon: <SiGithubactions /> },
     ],
   },
   {
     title: "CMS & e-commerce",
     items: [
-      { label: "WordPress (Elementor, PHP, WooCommerce)", icon: <SiWordpress /> },
-      { label: "Shopify (Liquid, CLI)", icon: <SiShopify /> },
+      {
+        label: "WordPress (custom themes, Elementor, PHP, WooCommerce)",
+        icon: <SiWordpress />,
+      },
+      {
+        label: "Shopify (Liquid, CLI, custom sections, Storefront API)",
+        icon: <SiShopify />,
+      },
     ],
   },
   {
-    title: "Testing",
+    title: "Testing & performance",
     items: [
       { label: "Jest", icon: <SiJest /> },
       { label: "React Testing Library", icon: <SiTestinglibrary /> },
@@ -86,14 +96,14 @@ export const SKILLS = [
     items: [
       { label: "Claude Code", icon: <SiClaude /> },
       { label: "Lovable", icon: <HiSparkles /> },
-      { label: "OpenAI API", icon: <SiOpenai /> },
+      { label: "OpenAI API integration", icon: <SiOpenai /> },
     ],
   },
   {
     title: "Tracking & SEO",
     items: [
       { label: "GA4", icon: <SiGoogleanalytics /> },
-      { label: "GTM", icon: <SiGoogletagmanager /> },
+      { label: "Google Tag Manager", icon: <SiGoogletagmanager /> },
       { label: "Technical SEO", icon: <FiSearch /> },
     ],
   },
