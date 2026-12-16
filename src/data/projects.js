@@ -29,7 +29,7 @@ export const PROJECTS = [
     label: "Slotwise",
     href: "https://raman365.github.io/Slotwise/",
     description:
-      "Appointment booking and scheduling web app for clinics, with a dark dashboard UI. A front-end demo running on sample data.",
+      "Appointment booking and scheduling web app for clinics, with a calendar, booking wizard and reports. A front-end demo running on sample data.",
     // Update the stack and status here as the project moves on.
     tags: ["React", "TypeScript", "Tailwind CSS"],
     status: "Demo",
