@@ -1,7 +1,6 @@
 // Single source of truth for links/contact used across components.
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
   { label: "Projects", href: "#portfolio" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },

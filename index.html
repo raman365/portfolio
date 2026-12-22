@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#f5a524" />
 
     <!-- Primary meta -->
     <title>Raman Oraha | Senior Full Stack Developer</title>
@@ -24,9 +24,11 @@
     />
     <meta
       property="og:image"
-      content="https://dxvutl5ln4i40.cloudfront.net/raman.png"
+      content="https://raman365.github.io/portfolio/share.jpg"
     />
-    <meta property="og:image:alt" content="Raman Oraha" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Raman Oraha, Senior Full Stack Developer" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -37,30 +39,33 @@
     />
     <meta
       name="twitter:image"
-      content="https://dxvutl5ln4i40.cloudfront.net/raman.png"
+      content="https://raman365.github.io/portfolio/share.jpg"
     />
 
     <!-- Icons / manifest -->
-    <link rel="icon" href="/portfolio/favicon.ico" />
+    <link rel="icon" href="/portfolio/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/portfolio/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/portfolio/logo192.png" />
     <link rel="manifest" href="/portfolio/manifest.json" />
 
-    <!-- Fonts: preconnect + display swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap"
-      rel="stylesheet"
-    />
+    <!-- One self-hosted font, loaded early so headings do not jump -->
+    <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Preconnect to the CloudFront asset host (project screenshots) -->
-    <link rel="preconnect" href="https://dxvutl5ln4i40.cloudfront.net" />
-
-    <!-- Devicon for brand/service logos the icon set below doesn't cover -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Raman Oraha",
+        "jobTitle": "Senior Full Stack Developer",
+        "url": "https://raman365.github.io/portfolio/",
+        "image": "https://raman365.github.io/portfolio/share.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+        "sameAs": [
+          "https://www.linkedin.com/in/raman-oraha-ba3544232/",
+          "https://github.com/raman365"
+        ]
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

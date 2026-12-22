@@ -1,18 +1,31 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiMenu, FiX } from "react-icons/fi";
-import { NAV_LINKS } from "../data/site";
+import Icon from "./Icon";
+import { CV, NAV_LINKS } from "../data/site";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showName, setShowName] = useState(false);
 
-  // Glass header gains opacity once the user scrolls past the hero top.
+  // Clear over the amber hero, white once the page moves.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The hero already says the name in large type, so the header only shows
+  // it once that has scrolled away.
+  useEffect(() => {
+    const heading = document.querySelector("#home h1");
+    if (!heading) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowName(!entry.isIntersecting),
+      { rootMargin: "-64px 0px 0px 0px" }
+    );
+    observer.observe(heading);
+    return () => observer.disconnect();
   }, []);
 
   // Close the mobile menu on Escape and lock body scroll while it's open.
@@ -29,26 +42,68 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled ? "glass shadow-lg shadow-black/20" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+        scrolled || open ? "border-line bg-white" : "border-transparent"
       }`}
     >
-      <div className="px-[5%] md:px-[10%] h-16 md:h-20 flex items-center justify-between">
+      <div className="shell flex h-16 items-center justify-between lg:h-20">
         <a
           href="#home"
-          className="font-display text-lg font-bold tracking-tight rounded"
+          className={`display text-lg transition-opacity duration-200 ${
+            showName || open ? "" : "invisible opacity-0"
+          }`}
+          onClick={() => setOpen(false)}
         >
-          Raman<span className="text-accent">.</span>
+          Raman Oraha
         </a>
 
-        {/* Desktop nav */}
-        <nav aria-label="Primary">
-          <ul className="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="flex items-center gap-7">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-muted hover:text-accent transition-colors duration-200 rounded"
+                  className="font-medium underline-offset-8 hover:underline hover:decoration-2"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            {CV.available && (
+              <li>
+                <a href={CV.href} download={CV.fileName} className="btn btn-dark !py-2.5">
+                  CV <Icon name="download" size={16} />
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          className="-mr-2 p-2 md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name={open ? "close" : "menu"} size={26} />
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="h-[calc(100dvh-4rem)] overflow-y-auto bg-white md:hidden"
+        >
+          <ul className="shell py-4">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href} className="border-b border-line">
+                <a
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="display block py-5 text-3xl"
                 >
                   {link.label}
                 </a>
@@ -56,48 +111,7 @@ const Header = () => {
             ))}
           </ul>
         </nav>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          className="md:hidden p-2 text-cream rounded"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <FiX size={24} /> : <FiMenu size={24} />}
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Mobile"
-            className="md:hidden glass border-t border-white/10"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-          >
-            <ul className="flex flex-col px-[5%] py-4">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block py-3 text-base font-medium text-cream hover:text-accent transition-colors rounded"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      )}
     </header>
   );
 };

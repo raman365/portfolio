@@ -30,16 +30,18 @@ Most content lives in `src/data/`, so you rarely need to touch the components:
 
 | File | What it holds |
 | ---- | ------------- |
-| `src/data/projects.js` | Project cards (in display order), the Slotwise case study and the "Client websites" list |
+| `src/data/projects.js` | Projects (in display order), the Slotwise case study and the "Client websites" list |
 | `src/data/experience.js` | Work history and education |
-| `src/data/skills.jsx` | Skills, grouped as on the CV |
+| `src/data/skills.js` | Skills, grouped as on the CV |
 | `src/data/site.js` | Nav links, email, phone, LinkedIn, GitHub and the CV link |
 
 Hero and About copy are in `src/components/Hero.jsx` and `src/components/About.jsx`.
 
-- **Project status:** set `status` on a project (for example `"Demo"` or `"In progress"`) to show a badge. Remove it to hide the badge.
-- **Case study:** add a `caseStudy` object to a project (see Slotwise for the shape) and it appears under the cards.
-- **Thumbnails:** put an 800x500 WebP in `public/projects/` and point `src` at it with `localImg("name")`.
+- **Large projects:** set `featured: true` on a project to show it large at the top. It needs a 1600x1000 WebP (`large`) and a panel colour (`colour`). `tryIt: true` lets visitors use the app inside the page.
+- **Project status:** set `status` on a project (for example `"Demo"` or `"In progress"`) to show it next to the stack. Remove it to hide it.
+- **Case study:** add a `caseStudy` object to a featured project (see Slotwise for the shape) and a "Case study" button appears.
+- **Thumbnails:** for the smaller projects, put an 800x500 WebP in `public/projects/` and point `src` at it with `localImg("name")`.
+- **Colours and font:** colours are in `tailwind.config.cjs`. The font is Mona Sans (open licence, in `public/fonts/`).
 - **CV:** put the file at `public/cv.pdf`. The "Download CV" button in the hero appears automatically on the next build (restart `npm run dev` locally).
 
 ## Deployment

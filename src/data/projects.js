@@ -2,22 +2,30 @@
 // shows; the components only handle layout.
 //
 // PROJECTS fields:
-//   label        Card title.
-//   href         Live link. Use null for private work (shows a lock icon).
+//   label        Project name.
+//   href         Live link. Use null for private work.
 //   src          Thumbnail. 800x500 WebP in public/projects/ works best.
 //   description  About 25 words max. Longer detail goes in caseStudy.
-//   tags         Stack shown on the card. Also builds the filter bar.
-//   status       Optional badge, e.g. "Demo", "In progress", "Internal system".
-//   caseStudy    Optional longer write-up, shown under the grid.
+//   tags         Stack shown with the project. Also builds the filters.
+//   status       Optional note, e.g. "Demo", "In progress", "Internal system".
 //
-// Cards appear in this order. The first 9 show before "View all".
+// Large projects at the top of the section also use:
+//   featured     Set to true to show the project large.
+//   large        Screenshot, 1600x1000 WebP.
+//   colour       Panel colour behind the screenshot, taken from the client's site.
+//   tryIt        Set to true to let visitors use the app inside the page.
+//   caseStudy    Optional longer write-up, opened with the "Case study" button.
+//
+// Projects appear in this order. The first 6 that are not featured show
+// before "Show all".
 
-const cloudFrontURL = "https://dxvutl5ln4i40.cloudfront.net/";
 const localImg = (slug) => `${import.meta.env.BASE_URL}projects/${slug}.webp`;
 
 export const PROJECTS = [
   {
-    src: localImg("shoot-the-moon"),
+    featured: true,
+    large: localImg("shoot-the-moon-large"),
+    colour: "#c9e9dc",
     label: "Shoot The Moon",
     href: "https://www.shootthemoon.co.uk/",
     description:
@@ -25,7 +33,10 @@ export const PROJECTS = [
     tags: ["React", "TypeScript", "Tailwind CSS"],
   },
   {
-    src: localImg("slotwise"),
+    featured: true,
+    tryIt: true,
+    large: localImg("slotwise-large"),
+    colour: "#0f766e",
     label: "Slotwise",
     href: "https://raman365.github.io/Slotwise/",
     description:
@@ -62,17 +73,21 @@ export const PROJECTS = [
     },
   },
   {
-    src: `${cloudFrontURL}skipspace-app.png`,
+    featured: true,
+    large: localImg("skipspace-large"),
+    colour: "#003b49",
     label: "SkipSpace",
     // TODO: confirm the best link. The older web build was at
     // https://skipspace-v2.netlify.app
     href: "https://www.skipspace.co.uk/the-app",
     description:
-      "Bespoke website, admin portal, and user and security mobile apps for SkipSpace.",
+      "Bespoke website, admin portal, and user and security mobile apps for SkipSpace, a service designed to help councils tackle fly-tipping.",
     tags: ["React", "React Native"],
   },
   {
-    src: localImg("orange-door"),
+    featured: true,
+    large: localImg("orange-door-large"),
+    colour: "#b9511a",
     label: "The Orange Door",
     href: "https://theorangedoor.com/",
     description:
@@ -153,35 +168,35 @@ export const PROJECTS = [
     tags: ["WordPress"],
   },
   {
-    src: `${cloudFrontURL}pdg.png`,
+    src: localImg("product-descriptions"),
     label: "AI Product Description Generator",
     href: "https://product-description-generator-gamma.vercel.app",
     description: "AI tool that writes e-commerce product copy from a few keywords.",
     tags: ["Next.js", "AI"],
   },
   {
-    src: `${cloudFrontURL}bcg.png`,
+    src: localImg("digital-card"),
     label: "Digital Card Generator",
     href: "https://raman365.github.io/digital-business-card",
     description: "Build and share a personalised digital business card in seconds.",
     tags: ["React"],
   },
   {
-    src: `${cloudFrontURL}dashboard.png`,
+    src: localImg("dashboard-template"),
     label: "Dashboard Template",
     href: "https://raman365.github.io/mydashboard",
     description: "Responsive admin dashboard UI with reusable, themeable components.",
     tags: ["React"],
   },
   {
-    src: `${cloudFrontURL}gallery.png`,
+    src: localImg("gallery"),
     label: "Custom Gallery Feature",
     href: "https://raman365.github.io/gallery",
     description: "Filterable image gallery with smooth lightbox interactions.",
     tags: ["JavaScript"],
   },
   {
-    src: `${cloudFrontURL}pokemon-api.png`,
+    src: localImg("pokemon-api"),
     label: "Pokémon API Fetch",
     href: "https://pokeapi-build-test.netlify.app",
     description: "Pokédex that fetches and renders live data from the PokéAPI.",
@@ -189,25 +204,22 @@ export const PROJECTS = [
   },
 ];
 
-// Sites I support or maintain. Shown as a compact list under the cards.
+// Sites I support or maintain. Shown as a list under the projects.
 export const CLIENT_SITES = [
   {
     label: "Harrow School Enterprises",
     href: "https://harrowschoolenterprises.com/",
-    domain: "harrowschoolenterprises.com",
     note: "WordPress and Elementor, ongoing support.",
   },
   {
     label: "Guardians Studios",
     // TODO: confirm which Guardians Studios URL to link.
     href: "https://hampstead.guardians-studios.com/",
-    domain: "hampstead.guardians-studios.com",
     note: "React site built with Lovable, deployed with GitHub Actions.",
   },
   {
     label: "En Route",
     href: "https://en-route.com/",
-    domain: "en-route.com",
     note: "WordPress and Elementor maintenance and security fixes.",
   },
 ];

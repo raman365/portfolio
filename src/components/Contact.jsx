@@ -1,99 +1,81 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FiMail, FiPhone, FiCalendar } from "react-icons/fi";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa";
-import Section, { SectionHeading, revealVariants } from "./Section";
-import { CONTACT } from "../data/site";
+import React, { useState } from "react";
+import { CONTACT, CV } from "../data/site";
 
 const Contact = () => {
-  // Direct-contact links (no backend needed, so it works on a static host).
-  const links = [
-    {
-      icon: <FiMail />,
-      label: "Email",
-      value: CONTACT.email,
-      href: `mailto:${CONTACT.email}`,
-    },
-    {
-      icon: <FiPhone />,
-      label: "Phone",
-      value: CONTACT.phoneDisplay,
-      href: `tel:${CONTACT.phone}`,
-    },
-    {
-      icon: <FaLinkedinIn />,
-      label: "LinkedIn",
-      value: "Connect with me",
-      href: CONTACT.linkedin,
-      external: true,
-    },
-    {
-      icon: <FaGithub />,
-      label: "GitHub",
-      value: "See my code",
-      href: CONTACT.github,
-      external: true,
-    },
-  ];
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: open the visitor's email app instead.
+      window.location.href = `mailto:${CONTACT.email}`;
+    }
+  };
 
   return (
-    <Section id="contact" className="bg-surface" labelledBy="contact-heading">
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div variants={revealVariants}>
-          <SectionHeading
-            id="contact-heading"
-            kicker="05 / Contact"
-            accent="together"
-          >
-            Let&apos;s build
-          </SectionHeading>
-          <p className="text-muted mt-4">
-            Hiring for a permanent or contract role, or need a freelance
-            developer? I&apos;d like to hear about it.
-          </p>
-        </motion.div>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="bg-ink py-20 text-white lg:py-28"
+    >
+      <div className="shell">
+        <h2 id="contact-heading" className="section-title max-w-4xl">
+          Let&apos;s build something people remember.
+        </h2>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+          Hiring for a permanent or contract role, or need a freelance
+          developer? I&apos;d like to hear about it.
+        </p>
 
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10"
-          variants={revealVariants}
-        >
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              {...(link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              aria-label={`${link.label}: ${link.value}`}
-              className="group glass rounded-2xl p-5 flex items-center gap-4 text-left hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow-sm transition-all"
-            >
-              <span className="w-11 h-11 shrink-0 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xl group-hover:bg-accent group-hover:text-ink transition-colors">
-                {link.icon}
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm text-muted">{link.label}</span>
-                <span className="block font-medium text-cream truncate">
-                  {link.value}
-                </span>
-              </span>
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className="link break-all text-[clamp(1.25rem,3.6vw,2.5rem)] font-semibold text-amber"
+          >
+            {CONTACT.email}
+          </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="btn border-2 border-white/40 hover:border-white"
+          >
+            <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+          </button>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg font-medium">
+          <li>
+            <a className="link" href={`tel:${CONTACT.phone}`}>{CONTACT.phoneDisplay}</a>
+          </li>
+          <li>
+            <a className="link" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
             </a>
-          ))}
-        </motion.div>
-
-        {/* Optional: set CONTACT.calendly in src/data/site.js to enable. */}
-        {CONTACT.calendly && (
-          <motion.a
-            href={CONTACT.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-accent text-ink font-semibold rounded-full hover:bg-accent-dim transition-colors shadow-glow-sm"
-            variants={revealVariants}
-          >
-            <FiCalendar /> Book a call
-          </motion.a>
-        )}
+          </li>
+          <li>
+            <a className="link" href={CONTACT.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+          {CV.available && (
+            <li>
+              <a className="link" href={CV.href} download={CV.fileName}>Download CV</a>
+            </li>
+          )}
+          {/* Optional: set CONTACT.calendly in src/data/site.js to enable. */}
+          {CONTACT.calendly && (
+            <li>
+              <a className="link" href={CONTACT.calendly} target="_blank" rel="noopener noreferrer">
+                Book a call
+              </a>
+            </li>
+          )}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 };
 

@@ -1,98 +1,59 @@
 import React from "react";
-import { motion } from "framer-motion";
-import Section, { SectionHeading, revealVariants } from "./Section";
 import { EXPERIENCE, EDUCATION } from "../data/experience";
 
-function Entry({ title, subtitle, start, end, current, highlights }) {
+function Row({ start, end, title, place, highlights }) {
   return (
-    <li className="relative pl-8">
-      {/* timeline dot */}
-      <span
-        aria-hidden="true"
-        className={`absolute left-0 top-1.5 w-3 h-3 -translate-x-1/2 rounded-full border-2 border-accent ${
-          current ? "bg-accent shadow-glow-sm" : "bg-bg"
-        }`}
-      />
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
-        <h3 className="font-display font-semibold text-lg text-cream">{title}</h3>
-        <p className="text-sm text-accent whitespace-nowrap">
-          {start} to {end}
-        </p>
+    <li className="grid gap-2 border-t border-line py-8 lg:grid-cols-12 lg:gap-10">
+      <p className="font-medium text-slate lg:col-span-4 lg:pt-0.5">
+        {start} to {end}
+      </p>
+      <div className="lg:col-span-8">
+        <h3 className="text-xl font-semibold leading-snug">{title}</h3>
+        {place && <p className="mt-0.5 text-lg">{place}</p>}
+        {highlights?.length > 0 && (
+          <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-5 text-slate marker:text-ink/40">
+            {highlights.map((point) => (
+              <li key={point} className="leading-relaxed">
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {subtitle && <p className="text-muted mt-1">{subtitle}</p>}
-      {highlights?.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {highlights.map((point) => (
-            <li key={point} className="flex gap-3 text-sm text-muted leading-relaxed">
-              <span
-                aria-hidden="true"
-                className="mt-2 w-1 h-1 shrink-0 rounded-full bg-accent/70"
-              />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      )}
     </li>
   );
 }
 
 const Experience = () => {
   return (
-    <Section id="experience" className="bg-bg" labelledBy="experience-heading">
-      <motion.div className="text-center mb-12" variants={revealVariants}>
-        <SectionHeading
-          id="experience-heading"
-          kicker="02 / Experience"
-          accent="worked"
-        >
-          Where I&apos;ve
-        </SectionHeading>
-      </motion.div>
-
-      <div className="max-w-3xl mx-auto">
-        <motion.ol
-          className="relative border-l border-white/10 space-y-10"
-          variants={revealVariants}
-        >
+    <section id="experience" aria-labelledby="experience-heading" className="pb-20 lg:pb-28">
+      <div className="shell">
+        <h2 id="experience-heading" className="section-title">
+          Where I&apos;ve worked
+        </h2>
+        <ol className="mt-10 border-b border-line lg:mt-14">
           {EXPERIENCE.map((job) => (
-            <Entry
+            <Row
               key={`${job.role}-${job.start}`}
-              title={job.role}
-              subtitle={[job.company, job.location].filter(Boolean).join(", ")}
               start={job.start}
               end={job.end}
-              current={job.end === "Present"}
+              title={job.role}
+              place={[job.company, job.location].filter(Boolean).join(", ")}
               highlights={job.highlights}
             />
           ))}
-        </motion.ol>
-
-        <motion.div variants={revealVariants} className="mt-14">
-          <h3 className="text-accent text-xs md:text-sm font-medium tracking-[0.25em] uppercase mb-5">
-            Education
-          </h3>
-          <ul className="space-y-4">
-            {EDUCATION.map((ed) => (
-              <li
-                key={ed.qualification}
-                className="glass rounded-xl p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
-              >
-                <span>
-                  <span className="font-display font-semibold text-cream">
-                    {ed.qualification}
-                  </span>
-                  <span className="text-muted">, {ed.institution}</span>
-                </span>
-                <span className="text-sm text-accent whitespace-nowrap">
-                  {ed.start} to {ed.end}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+          {EDUCATION.map((ed) => (
+            <Row
+              key={ed.qualification}
+              start={ed.start}
+              end={ed.end}
+              title={ed.qualification}
+              place={ed.institution}
+            />
+          ))}
+        </ol>
       </div>
-    </Section>
+    </section>
   );
 };
 

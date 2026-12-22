@@ -2,22 +2,35 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+/* One variable font for the whole site, preloaded in index.html. */
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-bg text-cream font-sans antialiased;
+    @apply bg-white text-ink font-sans antialiased;
   }
 
   ::selection {
-    @apply bg-accent text-ink;
+    @apply bg-ink text-amber;
   }
 
   /* Visible keyboard focus everywhere, without showing on mouse clicks */
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -26,7 +39,10 @@
     }
     *,
     *::before,
-    *::after {
+    *::after,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
@@ -35,8 +51,49 @@
 }
 
 @layer components {
-  /* Glassmorphism surface used by cards / header */
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  .shell {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Headings use the wide cut of the font; body text the normal one. */
+  .display {
+    font-stretch: 116%;
+    font-weight: 720;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    @apply display;
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  }
+
+  .link {
+    @apply underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-150;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold leading-none transition-colors duration-150;
+  }
+  .btn-dark {
+    @apply bg-ink text-white hover:bg-black;
+  }
+  .btn-line {
+    @apply border-2 border-ink px-[1.125rem] py-[0.625rem] text-ink hover:bg-ink hover:text-white;
+  }
+
+  /* The one page-load moment: the portrait steps up into the hero. */
+  .portrait-in {
+    animation: portrait-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    transform: translateY(9%);
   }
 }
