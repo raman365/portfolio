@@ -11,7 +11,7 @@ export const EXPERIENCE = [
     highlights: [
       "Build responsive web and cross-platform mobile apps with React, Next.js, React Native and Expo, keeping the UI consistent across iOS, Android and web.",
       "Lead front-end work in TypeScript and Tailwind CSS, including reusable component libraries and design systems.",
-      "Build Node.js (Express) REST APIs for authentication, business logic and data processing, backed by PostgreSQL and NoSQL databases.",
+      "Integrate REST APIs into web and mobile apps for login, data and third-party services.",
       "Deploy to AWS (S3, CloudFront, ECS, ECR), GCP and Azure with Docker and GitHub Actions CI/CD.",
     ],
   },
